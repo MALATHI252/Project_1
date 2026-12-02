@@ -6,11 +6,33 @@ function Login() {
     const[password,setPassword]=useState("");
     const[error,setError]=useState("");
     const navigate=useNavigate();
+    function validateForm(){
+        if (username.trim()===""&& password.trim()===""){
+            setError("Please enter the username and password")
+        return false;}
+        if (username.trim()===""){
+            setError("username is required")
+        return false;}
+        if(password.trim()===""){
+            setError("password is required")
+            return false;}
+        if (password.length<6){
+            setError(
+                "password must contain atleast 6 characters"
+            )
+            return false;
+
+        }
+        return true;
+
+    }
   
   
     async function handleLogin(e){
         e.preventDefault();
         setError("");
+        if(!validateForm()){
+            return;}
        
         try{
             const response=await fetch('http://127.0.0.1:8000/api/login/',{
@@ -47,11 +69,11 @@ function Login() {
             <form onSubmit={handleLogin}autoComplete='off'>
                 <div className="form-group">
                     <label>Username:</label>
-                    <input type="text" placeholder="Enter the username" required autoComplete='off'value={username}onChange={(e)=>setUsername(e.target.value)}/>
+                    <input type="text" placeholder="Enter the username"  autoComplete='off'value={username}onChange={(e)=>setUsername(e.target.value)}/>
                 </div>
                 <div className='form-group'>
                     <label>Password:</label>
-                    <input type="password" placeholder="Enter the password"required autoComplete='off'minLength={6}value={password}onChange={(e)=>setPassword(e.target.value)}
+                    <input type="password" placeholder="Enter the password" autoComplete='off'value={password}onChange={(e)=>setPassword(e.target.value)}
                    />
                 </div>
                 {error && <p style={{color:'red'}}>{error}</p>}

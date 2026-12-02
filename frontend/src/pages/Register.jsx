@@ -62,22 +62,22 @@ function Register(){
         <form onSubmit={handleSubmit}>
             <div className="form-group">
             <label>Username:</label>
-            <input type="text" placeholder="Enter the username" required
+            <input type="text" placeholder="Enter the username" 
             value={username} onChange={(e)=>setUsername(e.target.value)}/>
                </div>
                <div className="form-group"><label>Email:</label>
-               <input type="email" placeholder="Enter the email"required
+               <input type="email" placeholder="Enter the email"
                value={email}onChange={(e)=>setEmail(e.target.value)}/>
                </div>
                <div className="form-group">
                 <label>Password:</label>
-                <input type="password" placeholder="Enter the password"required minLength={6}
+                <input type="password" placeholder="Enter the password" 
                 value={password}onChange={(e)=>setPassword(e.target.value)}/>
                </div>
                <div className="form-group">
                 <label>Confirm Password:</label>
                 <input type="password" placeholder="Enter the confirm password"
-                required value={confirmPassword} onChange={(e)=>setConfirmPassword(e.target.value)
+                value={confirmPassword} onChange={(e)=>setConfirmPassword(e.target.value)
                 
                 }/>
                </div>

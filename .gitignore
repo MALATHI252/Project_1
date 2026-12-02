@@ -21,3 +21,8 @@ dist/
 !.vscode/extensions.json
 .idea/
 .DS_Store
+myvirtualvenv/
+venv/
+__pycache__/
+*.pyc
+.env

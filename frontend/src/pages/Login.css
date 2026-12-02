@@ -1,0 +1,60 @@
+*{
+    background-color:aliceblue;
+    text-align: center;
+    font-family: 'Times New Roman', Times, serif;
+   
+}
+h2{
+    color:midnightblue;
+    font-size: 26px;
+    font-weight: bold;
+}
+.form-group{
+   display: flex;
+   justify-content:center;
+   align-items: center;
+   gap:10px;
+   margin:12px;
+  
+}
+.form-group label{
+    width: 80px;
+    text-align: right;
+    color:darkslategray;
+}
+.form-group input{
+    width: 210px;
+    padding:5px;
+    border:2px solid lightslategray;
+    border-radius: 4px;
+    background-color: white;
+}
+button{
+    margin:8px;
+    padding: 6px 15px;
+    border:none;
+    border-radius:4px;
+    background-color:royalblue;
+    cursor: pointer;
+    color: antiquewhite;
+}
+button:hover{
+    background-color:darkblue;
+    cursor: pointer;
+}
+.login-container{
+    width: 400px;
+    margin: 50px auto;
+    padding: 30px;
+    background-color: azure;
+    border-radius: 10px;
+    box-shadow: 0 4px 6px lightblue;
+}
+a {
+    color: royalblue;
+    text-decoration: none;
+}
+
+a:hover {
+    color: darkblue;
+}

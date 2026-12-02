@@ -9,6 +9,48 @@ function Register(){
     const[error,setError]=useState("");
     const [profileImage,setProfileImage] = useState(null);
     const navigate=useNavigate();
+    function validateForm(){
+        if(username.trim()===""){
+            setError("username is required")
+        return false;}
+        if(username.trim().length<3){
+            setError("username must be atleast 3 characters");
+        return false;}
+        if(email.trim()===""){
+            setError("email is required");
+        return false;}
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
+            setError("Please enter a valid email address");
+            return false;
+        }
+        if (password.trim() === "") {
+            setError("Password is required");
+            return false;
+        }
+        if (password.length < 6) {
+            setError("Password must contain at least 6 characters");
+            return false;
+        }
+        if (confirmPassword === "") {
+            setError("Please confirm your password");
+            return false;
+        }
+        if (password !== confirmPassword) {
+            setError("Passwords do not match");
+            return false;
+        }
+        if (!profileImage) {
+            setError("Please select a profile image");
+            return false;
+        }
+        if (!profileImage.type.startsWith("image/")) {
+            setError("Please select a valid image file");
+            return false;
+        }
+        return true;
+
+    
+    }
 
     async function handleSubmit(e){
         e.preventDefault();

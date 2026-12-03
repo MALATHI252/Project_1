@@ -1,4 +1,5 @@
 import './Login.css';
+import api from '../services/api';
 import { useState} from 'react';
 import {Link,useNavigate} from 'react-router-dom';
 function Login() {
@@ -35,18 +36,15 @@ function Login() {
             return;}
        
         try{
-            const response=await fetch('http://127.0.0.1:8000/api/login/',{
-                method:'POST',
-                headers:{
-                    'Content-Type':'application/json'
-                },
-                body:JSON.stringify({
+            const response=await api.post('login/',
+                {
+                    
                     username:username,
                     password:password
-                })
-            });
-            const data=await response.json();
-            if(response.ok){
+                });
+            
+            const data=response.data;
+            
                 setUsername("");
                  setPassword("");
                  setError("");
@@ -57,10 +55,13 @@ function Login() {
         }
                  });
                  }
-            else{
-        setError(data.message||'Invalid username or password');
-    }}catch{
+            catch(err){
+                const data=err.response?.data;
+                if(data){
+                    setError(data.message||'Invalid username or password');
+    }else{
         setError("Unable to connect to server");
+    }
     }
  }
     return (

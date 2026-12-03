@@ -1,4 +1,6 @@
+
 import './Login.css';
+import api from '../services/api';
 import {Link,useNavigate} from 'react-router-dom';
 import { useState } from 'react';
 function Register(){
@@ -68,15 +70,13 @@ function Register(){
             formData.append('password', password);
             formData.append('confirm_password', confirmPassword);
             formData.append('profile_image', profileImage);
-            const response=await fetch('http://127.0.0.1:8000/api/register/',{
-                method:'POST',
-              
-                body:formData
+            const response=await api.post('register/',
+                formData
                 
-            });
-            const data=await response.json();
-            if(response.ok){
-                alert(data.message);
+            );
+            const data=response.data;
+            
+                alert(data.message || "Registration successful");
                    setUsername("");
                    setEmail("");
                    setPassword("");
@@ -84,22 +84,24 @@ function Register(){
                    setProfileImage(null);
                 navigate("/");
             }
-            else{
+            catch(err){
+                const serverData=err.response?.data;
+                const errors=serverData?.errors || serverData || {};
                 setError(
-                    data.errors?.username?.[0] ||
-                    data.errors?.email?.[0] ||
-                    data.errors?.password?.[0] ||
-                    data.errors?.confirm_password?.[0] ||
-                    data.errors?.profile_image?.[0] ||
-                    data.errors?.non_field_errors?.[0] ||
-                    data.message ||
+                    errors?.username?.[0] ||
+                    errors?.email?.[0] ||
+                    errors?.password?.[0] ||
+                    errors?.confirm_password?.[0] ||
+                    errors?.profile_image?.[0] ||
+                    errors?.non_field_errors?.[0] ||
+                    serverData.message ||
                   "Registration failed"
                 );
-            }
-        }catch{
+         
+        if(!err.response){
             setError("Unable to connect the server");
         }
-
+    }
         }
         
     return(
@@ -137,6 +139,6 @@ function Register(){
 
          
         </div>
-    )
+    );
 }
 export default Register;

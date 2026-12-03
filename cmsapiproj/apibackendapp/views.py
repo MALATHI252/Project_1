@@ -11,8 +11,8 @@ class RegisterViewSet(APIView):
     def post(self,request):
         serializer=RegisterSerializer(data=request.data)
         if serializer.is_valid():
-            user=serializer.validated_data['user']
-            serializer.save()
+            user= serializer.save()
+           
             return Response({"status":200,
                 "message":"Registration successful",
                 "data":{

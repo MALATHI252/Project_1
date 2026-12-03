@@ -52,8 +52,8 @@ function Login() {
                  setError("");
                  navigate("/dashboard",{
                     state: {
-                     username: data.username,
-                     profile_image: data.profile_image
+                     username: data.data.username,
+                     profile_image:data.data.profile_image
         }
                  });
                  }

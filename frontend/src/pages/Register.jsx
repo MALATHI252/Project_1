@@ -55,18 +55,19 @@ function Register(){
     async function handleSubmit(e){
         e.preventDefault();
         setError("");
-        if (password!== confirmPassword){
-            alert("Passwords do not match!!");
+        if (!validateForm()) {
             return;
         }
+        
      
         try{
             const formData = new FormData();
 
-           formData.append('username', username);
-           formData.append('email', email);
-           formData.append('password', password);
-           formData.append('profile_image', profileImage);
+            formData.append('username', username);
+            formData.append('email', email);
+            formData.append('password', password);
+            formData.append('confirm_password', confirmPassword);
+            formData.append('profile_image', profileImage);
             const response=await fetch('http://127.0.0.1:8000/api/register/',{
                 method:'POST',
               
@@ -75,7 +76,7 @@ function Register(){
             });
             const data=await response.json();
             if(response.ok){
-                alert('Registration successful');
+                alert(data.message);
                    setUsername("");
                    setEmail("");
                    setPassword("");
@@ -85,11 +86,14 @@ function Register(){
             }
             else{
                 setError(
-                    data.username?.[0]||
-                    data.email?.[0]||
-                    data.password?.[0]||
-                    data.detail ||
-                "Registration failed"
+                    data.errors?.username?.[0] ||
+                    data.errors?.email?.[0] ||
+                    data.errors?.password?.[0] ||
+                    data.errors?.confirm_password?.[0] ||
+                    data.errors?.profile_image?.[0] ||
+                    data.errors?.non_field_errors?.[0] ||
+                    data.message ||
+                  "Registration failed"
                 );
             }
         }catch{

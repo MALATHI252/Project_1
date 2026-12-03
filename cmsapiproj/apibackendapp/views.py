@@ -27,17 +27,23 @@ class LoginViewSet(APIView):
             user=serializer.validated_data['user']
             image_url=None
             if user.profile_image:
-                image_url=request.build_absolute_url(
+                image_url=request.build_absolute_uri(
                     user.profile_image.url
                 )
                 
-                return Response({"message":"Login successful",
+            return Response({"status":200,
+                    "message":"Login successful",
+                    "data":{
                                  "username": user.username,
                                  "email":user.email,
-                                 "profile_image": image_url },
+                                 "profile_image": image_url }
+                },
                                 status=status.HTTP_200_OK)
             
-            return Response(serializer.errors,status=status.HTTP_400_BAD_REQUEST
+        return Response({
+                "status":400,
+                "message":"Login failed",
+                "errors":serializer.errors},status=status.HTTP_400_BAD_REQUEST
                 )
 
 

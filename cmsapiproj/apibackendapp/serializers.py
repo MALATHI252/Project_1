@@ -7,7 +7,7 @@ class RegisterSerializer(serializers.ModelSerializer):
     profile_image=serializers.ImageField(write_only=True)
     class Meta:
         model = User
-        fields = ['username','email','password','confirm_pasword','profile_image']
+        fields = ['username','email','password','confirm_password','profile_image']
     def validate(self,data):
         if data['password']!=data['confirm_password']:
             raise serializers.ValidationError(

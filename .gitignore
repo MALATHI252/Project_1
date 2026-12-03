@@ -25,4 +25,5 @@ myvirtualvenv/
 venv/
 __pycache__/
 *.pyc
-.env
+.
+media/

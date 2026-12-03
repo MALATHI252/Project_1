@@ -19,7 +19,7 @@ function Register(){
         if(email.trim()===""){
             setError("email is required");
         return false;}
-        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
+        if (!/^[a-zA-z0-9._%+-]+@[a-zA-Z0-9.-]+[a-zA-z]{2,}$/.test(email.trim())) {
             setError("Please enter a valid email address");
             return false;
         }

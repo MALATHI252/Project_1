@@ -19,9 +19,8 @@ function Dashboard(){
                 <p>Profile image URL not received!</p>
             )}
             <button onClick={handleLogout}>Logout</button>
-           
-</div>
-        </div>
+ </div>
+ </div>
     );
 }
 export default Dashboard;
